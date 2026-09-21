@@ -1,0 +1,16 @@
+com\klu\movieservice\config\SwaggerConfig.class
+com\klu\movieservice\controller\MovieController.class
+com\klu\movieservice\entity\Movie.class
+com\klu\movieservice\security\JwtService.class
+com\klu\movieservice\service\MovieServiceImpl.class
+com\klu\movieservice\security\SecurityConfig.class
+com\klu\movieservice\exception\GlobalExceptionHandler.class
+com\klu\movieservice\config\DataInitializer.class
+com\klu\movieservice\dto\MovieResponse.class
+com\klu\movieservice\service\MovieService.class
+com\klu\movieservice\dto\ErrorResponse.class
+com\klu\movieservice\security\JwtAuthenticationFilter.class
+com\klu\movieservice\exception\MovieNotFoundException.class
+com\klu\movieservice\MovieServiceApplication.class
+com\klu\movieservice\repository\MovieRepository.class
+com\klu\movieservice\dto\MovieRequest.class
