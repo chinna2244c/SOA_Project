@@ -9,12 +9,15 @@ import com.klu.bookingservice.entity.Booking;
 import com.klu.bookingservice.exception.BookingException;
 import com.klu.bookingservice.exception.ResourceNotFoundException;
 import com.klu.bookingservice.repository.BookingRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
 import java.time.LocalDateTime;
@@ -23,6 +26,8 @@ import java.util.stream.Collectors;
 
 @Service
 public class BookingServiceImpl implements BookingService {
+
+    private static final Logger log = LoggerFactory.getLogger(BookingServiceImpl.class);
 
     private final BookingRepository bookingRepository;
     private final RestTemplate restTemplate;
@@ -51,8 +56,10 @@ public class BookingServiceImpl implements BookingService {
         ResponseEntity<String> showResponse;
         try {
             showResponse = restTemplate.exchange(showUrl, HttpMethod.GET, entityReq, String.class);
-        } catch (Exception e) {
+        } catch (HttpClientErrorException.NotFound e) {
             throw new ResourceNotFoundException("Show not found with id: " + request.getShowId());
+        } catch (Exception e) {
+            throw new BookingException("Unable to fetch show details from Theater Service: " + e.getMessage());
         }
 
         JsonNode showNode;
@@ -135,8 +142,10 @@ public class BookingServiceImpl implements BookingService {
         String restoreSeatsUrl = "http://THEATER-SERVICE/api/shows/" + booking.getShowId() + "/seats?seatCountChange=" + (-booking.getNumberOfTickets());
         try {
             restTemplate.exchange(restoreSeatsUrl, HttpMethod.PUT, entityReq, String.class);
+        } catch (HttpClientErrorException.NotFound e) {
+            log.warn("Show {} not found while restoring seats for cancelled booking {}", booking.getShowId(), id);
         } catch (Exception e) {
-            // Log warning
+            throw new BookingException("Failed to restore seats in Theater Service: " + e.getMessage());
         }
 
         booking.setBookingStatus("CANCELLED");

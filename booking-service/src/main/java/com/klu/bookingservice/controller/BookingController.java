@@ -39,14 +39,14 @@ public class BookingController {
     @GetMapping("/{id}")
     @PreAuthorize("hasAuthority('ROLE_USER') or hasAuthority('ROLE_MANAGER') or hasAuthority('ROLE_ADMIN')")
     @Operation(summary = "Get booking details by ID")
-    public ResponseEntity<BookingResponse> getBookingById(@PathVariable Long id) {
+    public ResponseEntity<BookingResponse> getBookingById(@PathVariable("id") Long id) {
         return ResponseEntity.ok(bookingService.getBookingById(id));
     }
 
     @GetMapping("/user/{userId}")
     @PreAuthorize("hasAuthority('ROLE_USER') or hasAuthority('ROLE_MANAGER') or hasAuthority('ROLE_ADMIN')")
     @Operation(summary = "Get bookings for a specific user")
-    public ResponseEntity<List<BookingResponse>> getBookingsByUserId(@PathVariable Long userId) {
+    public ResponseEntity<List<BookingResponse>> getBookingsByUserId(@PathVariable("userId") Long userId) {
         return ResponseEntity.ok(bookingService.getBookingsByUserId(userId));
     }
 
@@ -60,7 +60,7 @@ public class BookingController {
     @PutMapping("/{id}/cancel")
     @PreAuthorize("hasAuthority('ROLE_USER') or hasAuthority('ROLE_MANAGER') or hasAuthority('ROLE_ADMIN')")
     @Operation(summary = "Cancel a booking")
-    public ResponseEntity<BookingResponse> cancelBooking(@PathVariable Long id, HttpServletRequest httpRequest) {
+    public ResponseEntity<BookingResponse> cancelBooking(@PathVariable("id") Long id, HttpServletRequest httpRequest) {
         String token = httpRequest.getHeader("Authorization");
         return ResponseEntity.ok(bookingService.cancelBooking(id, token));
     }

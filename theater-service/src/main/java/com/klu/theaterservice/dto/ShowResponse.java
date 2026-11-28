@@ -1,5 +1,6 @@
 package com.klu.theaterservice.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -9,7 +10,9 @@ public class ShowResponse {
     private Long movieId;
     private Long theaterId;
     private Integer screenNumber;
+    @Schema(type = "string", format = "date", example = "2026-12-01")
     private LocalDate showDate;
+    @Schema(type = "string", example = "14:30:00")
     private LocalTime showTime;
     private Double ticketPrice;
     private Integer availableSeats;

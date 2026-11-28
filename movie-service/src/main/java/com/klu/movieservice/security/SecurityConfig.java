@@ -30,7 +30,8 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/v3/api-docs/**",
                     "/swagger-ui/**",
-                    "/swagger-ui.html"
+                    "/swagger-ui.html",
+                    "/error"
                 ).permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/movies/**").hasAnyAuthority("ROLE_USER", "ROLE_MANAGER", "ROLE_ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/movies/**").hasAnyAuthority("ROLE_MANAGER", "ROLE_ADMIN")

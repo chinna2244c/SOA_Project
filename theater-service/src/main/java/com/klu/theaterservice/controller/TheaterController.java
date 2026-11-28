@@ -36,7 +36,7 @@ public class TheaterController {
     @GetMapping("/{id}")
     @PreAuthorize("hasAuthority('ROLE_USER') or hasAuthority('ROLE_MANAGER') or hasAuthority('ROLE_ADMIN')")
     @Operation(summary = "Get theater by ID")
-    public ResponseEntity<TheaterResponse> getTheaterById(@PathVariable Long id) {
+    public ResponseEntity<TheaterResponse> getTheaterById(@PathVariable("id") Long id) {
         return ResponseEntity.ok(theaterService.getTheaterById(id));
     }
 
@@ -51,14 +51,14 @@ public class TheaterController {
     @PutMapping("/{id}")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @Operation(summary = "Update theater details (Admin only)")
-    public ResponseEntity<TheaterResponse> updateTheater(@PathVariable Long id, @Valid @RequestBody TheaterRequest request) {
+    public ResponseEntity<TheaterResponse> updateTheater(@PathVariable("id") Long id, @Valid @RequestBody TheaterRequest request) {
         return ResponseEntity.ok(theaterService.updateTheater(id, request));
     }
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @Operation(summary = "Delete a theater (Admin only)")
-    public ResponseEntity<Void> deleteTheater(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteTheater(@PathVariable("id") Long id) {
         theaterService.deleteTheater(id);
         return ResponseEntity.noContent().build();
     }

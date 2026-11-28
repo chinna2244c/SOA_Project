@@ -1,5 +1,6 @@
 package com.klu.theaterservice.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
@@ -18,9 +19,11 @@ public class ShowRequest {
     private Integer screenNumber;
 
     @NotNull(message = "Show date must be provided")
+    @Schema(type = "string", format = "date", example = "2026-12-01")
     private LocalDate showDate;
 
     @NotNull(message = "Show time must be provided")
+    @Schema(type = "string", example = "14:30:00")
     private LocalTime showTime;
 
     @NotNull(message = "Ticket price cannot be null")
